@@ -1,0 +1,30 @@
+# Simplified L1B to L2 processing suitable for onboard calculation
+L2_proc:
+  start_wavelength: 540
+  stop_wavelength: 2000
+  apply_solar_zen_norm: true
+  obs_solar_zenith_band_index: 1
+  obs_sun_dist_band_index: 5
+
+summarization:
+  # M3 team recommends not using data <540. Thermal effects start at 2000
+  wavelength_ranges:
+    # - [540, 2000]
+    - [750, 1100]
+    - [1100, 1400]
+    - [1400, 2000]
+    - [750, 2000]
+  n_bits: [6, 4, 6, 7]  # Number of bits to spend on each section of the spectral bandwidth
+  band_average_size: [1, 1, 1, 1]  # Spectral channels to average across. Set to `1` to avoid this
+  visualize_ranges: [0, 1, 2]
+  png_compress_level: 4  # PNG compression level (0-9)
+  tiff_compression: 'deflate'  # TIFF compression method ('deflate', 'lzw', 'none', etc.)
+
+pds_download:
+  base_download_dir: "~/Data/spindle/M3"
+  manifest_csv_path: "~/Data/spindle/M3/pdsimg-atlas_2025-09-24T18_05_25_081.csv"
+  include_globs:
+    - "M3G2009052*_V03_*"
+  include_browse_products: true
+  chunk_size: 32768
+  timeout: 60

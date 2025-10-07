@@ -1,0 +1,17 @@
+click
+colorlog
+colour-science
+geopandas
+matplotlib
+netcdf4 
+pandas
+Pillow
+PyYAML
+requests
+rasterio
+rioxarray
+seaborn
+scikit-learn
+tifffile
+tqdm
+xarray 
